@@ -1,0 +1,509 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>全国义务教育人口与资源分析系统</title>
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/echarts.min.js"></script>
+<script type="text/javascript" src="js/china.js"></script>
+<script type="text/javascript" src="js/index.js"></script>
+<script type="text/javascript" src="js/js.js"></script>
+<script type="text/javascript" src="js/Bubble.js"></script>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+	.menu2 ul li:nth-child(1),
+.menu2 ul li:nth-child(2){
+    margin-right: 350px; /* 替换为你想要的具体距离值 */
+}
+/* 自动更新表格 */
+	table {
+		width: 100%; /* 修改表格宽度 */
+		margin-left: auto; /* 设置表格左右居中 */
+		margin-right: auto;
+		border-collapse: collapse;
+        font-size: 12px; /* 设置表格字体大小为12px */	}
+	
+		th, td {
+    padding: 10px; /* 调整单元格内边距 */
+    text-align: center; /* 文字居中 */
+    font-size: 12px; /* 设置字体大小为12px */
+    background-color: rgba(23, 15, 108, 0.1); /* 设置背景颜色，并增加透明度 */
+    border: 1px solid rgb(60, 79, 126); /* 添加表格边框，黑色边框 */
+}
+
+
+/* 日历饼图 */
+.chart-containerbing {
+      width: 800px;
+      height: 600px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .chart-itembing {
+      width: 100%;
+      height: 100%;
+    }
+    #chart-item-1 { grid-row: 1; grid-column: 1; }
+    #chart-item-2 { grid-row: 1; grid-column: 2; }
+    #chart-item-3 { grid-row: 1; grid-column: 3; }
+    #chart-item-4 { grid-row: 1; grid-column: 4; }
+    #chart-item-5 { grid-row: 1; grid-column: 5; }
+    #chart-item-6 { grid-row: 1; grid-column: 6; }
+    #chart-item-7 { grid-row: 2; grid-column: 1; }
+    #chart-item-8 { grid-row: 2; grid-column: 2; }
+    #chart-item-9 { grid-row: 2; grid-column: 3; }
+    #chart-item-10 { grid-row: 2; grid-column: 4; }
+    #chart-item-11 { grid-row: 2; grid-column: 5; }
+    #chart-item-12 { grid-row: 2; grid-column: 6; }
+    #chart-item-13 { grid-row: 3; grid-column: 1; }
+    #chart-item-14 { grid-row: 3; grid-column: 2; }
+    #chart-item-15 { grid-row: 3; grid-column: 3; }
+    #chart-item-16 { grid-row: 3; grid-column: 4; }
+    #chart-item-17 { grid-row: 3; grid-column: 5; }
+    #chart-item-18 { grid-row: 3; grid-column: 6; }
+    .color-legendbing {
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+</style>
+</head>
+<body>
+	<div class="head clearfix">
+	<h1 class="pulll_left">全国义务教育人口与资源分析系统</h1>
+		<div class="menu menu2 pulll_left">
+			<ul>      
+				<li><a href="javascript:void(0)">全国</a></li>
+				<li><a href="/bb">河南</a></li>				
+			</ul>		
+		</div>	
+		<div class="time" id="showTime">2018/6/12 17:00:12</div>
+		<script>
+	var t = null;
+		t = setTimeout(time,1000);//開始运行
+		function time()
+		{
+		clearTimeout(t);//清除定时器
+		dt = new Date();
+			var y=dt.getFullYear();
+			var mt=dt.getMonth()+1;
+			var day=dt.getDate();
+		var h=dt.getHours();//获取时
+		var m=dt.getMinutes();//获取分
+		var s=dt.getSeconds();//获取秒
+		document.getElementById("showTime").innerHTML = y+"/"+mt+"/"+day+" "+h+":"+m+":"+s+"";
+		t = setTimeout(time,1000); //设定定时器，循环运行     
+		} 
+</script>
+	</div>
+	<div class="mainbox">
+	
+	<ul class="clearfix nav1">
+		<li style="width: 22%">
+			
+			<div class="box">
+				<div class="tit">小学初中在校生数</div>
+				<div id="chart-container" style="width: 100%; height: 200px;"></div>
+				<script>
+					// 初始化echarts图表
+					const myChart = echarts.init(document.getElementById('chart-container'));
+				  
+					// 加载json文件并更新数据
+					async function loadData() {
+					  const response = await fetch('json/ads_ele_mid_schnum_f_y.json');
+					  const jsonData = await response.json();
+				  
+					  // 提取数据
+					  const years = jsonData.map(data => data.year);
+					  const primarySchoolData = jsonData.map(data => data.ele_stu);
+					  const juniorSchoolData = jsonData.map(data => data.mid_stu);
+				  
+					  // 配置选项
+					  const option = {
+						tooltip: {
+						  trigger: 'axis',
+						  axisPointer: {
+							type: 'cross'
+						  }
+						},
+						legend: {
+						  data: ['初中在校生数', '小学在校生数'],
+						  textStyle: {
+							color: "white"
+						  }
+						},
+						xAxis: {
+						  type: 'category',
+						  data: years,
+						  axisLabel: {
+							color: 'white'
+						  },
+						  axisLine: {
+							lineStyle: {
+							  color: 'rgba(255, 255, 255, 0.3)'
+							}
+						  },
+						},
+						yAxis: {
+						  splitLine: {
+							show: true,
+							lineStyle: {
+							  color: '#999',
+							  type: 'dashed'
+							}
+						  }
+						},
+						series: [
+						  {
+							name: '初中在校生数',
+							type: 'bar',
+							data: juniorSchoolData,
+							itemStyle: {
+							  color: '#6ab7ff'
+							}
+
+
+						  },
+						  {
+							name: '小学在校生数',
+							type: 'bar',
+							data: primarySchoolData,
+							itemStyle: {
+							  color: '#3cb371'
+							}
+						  }
+						],
+						textStyle: {
+						  color: 'white'
+						},
+						grid: {
+						  containLabel: true,
+						  left: '1%',
+						  top: '19%',
+						  bottom: '6%'
+						}
+					  };
+				  
+					  // 使用新的配置项和数据显示图表
+					  myChart.setOption(option);
+				  
+					  // 定时更新图表数据
+					  let startIndex = 0;
+					  setInterval(function () {
+						startIndex++;
+						if (startIndex >= years.length) {
+						  startIndex = 0;
+						}
+						const endIndex = Math.min(startIndex + 8, years.length);
+						myChart.setOption({
+						  xAxis: {
+							data: years.slice(startIndex, endIndex)
+						  },
+						  series: [
+							{
+							  name: '初中在校生数',
+							  data: juniorSchoolData.slice(startIndex, endIndex)
+							},
+							{
+							  name: '小学在校生数',
+							  data: primarySchoolData.slice(startIndex, endIndex)
+							}
+						  ]
+						});
+					  }, 2000); // 每隔2秒更新一次
+					}
+				  
+					// 调用加载数据的函数
+					loadData();
+				  </script>
+			</div>
+			
+			<div class="box">
+			<div class="tit">近十年留守、务工学生数</div>
+			<div class="boxnav" style="height: 250px;">
+				<div class="" style="height: 190px" id="echart1">
+
+					<script>
+						// 初始化echarts实例
+						var myChartduidie = echarts.init(document.getElementById('echart1'));
+					
+						// 使用ajax从json文件获取数据
+						$.ajax({
+							url: 'json/ads_plu_ls_wg_f_y.json',
+							dataType: 'json',
+							success: function (data) {
+								// 解析json数据
+								var years = [];
+								var plu_stus = [];
+								var plu_lefts = [];
+								var plu_migrants = [];
+								for (var i = 0; i < data.length; i++) {
+									years.push(data[i].year);
+									plu_stus.push(data[i].plu_stu);
+									plu_lefts.push(data[i].plu_left);
+									plu_migrants.push(data[i].plu_migrant);
+								}
+					
+								// 更新echarts数据
+								myChartduidie.setOption({
+									xAxis: {
+										data: years
+									},
+									series: [{
+										name: '总在校生数',
+										data: plu_stus
+									},
+									{
+										name: '留守学生数',
+										data: plu_lefts
+									},
+									{
+										name: '务工学生数',
+										data: plu_migrants
+									}]
+								});
+							}
+						});
+					
+						// 设置echarts的配置项
+						var option = {
+							color:['#6ab7ff', '#31a7c5', '#3cb371'],
+							legend: {
+								data: ['总在校生数', '留守学生数', '务工学生数'],
+								textStyle: {
+									color: 'white'  // 设置图例文字颜色为白色
+								}
+							},
+							tooltip: {
+								trigger: 'axis',  // 触发类型为坐标轴触发
+								axisPointer: {
+									type: 'line',  // 指示器类型为线性指示器
+									lineStyle: {
+										color: '#999999'  // 指示器线条颜色
+									}
+								}
+							},
+							xAxis: {
+								type: 'category',
+								data: [],
+								axisLabel: {
+									color: 'white'  // 横坐标文字颜色为白色
+								},
+							},
+							yAxis: {
+								type: 'value',
+								min: 10000,
+								axisLabel: {
+									color: 'white'  // 横坐标文字颜色为白色
+								},
+								splitLine: {
+									show: false  // 不显示分隔线
+								}
+							},
+							series: [{
+								name: '总在校生数',
+								type: 'line',
+								stack: '总量',
+								areaStyle: {},
+								symbol: 'none',  // 设置 symbol 为 none
+								data: []
+							},
+							{
+								name: '留守学生数',
+								type: 'line',
+								stack: '总量',
+								areaStyle: {},
+								symbol: 'none',  // 设置 symbol 为 none
+								data: []
+							},
+							{
+								name: '务工学生数',
+								type: 'line',
+								stack: '总量',
+								areaStyle: {},
+								symbol: 'none',  // 设置 symbol 为 none
+								data: []
+							}],
+							textStyle: {
+								color: 'white'  // 图例和tooltip文字颜色为白色
+							},
+							grid: {
+								containLabel: true,  // 让图例和柱状图靠得更近一些
+								left: '1%',   // 左边距
+								top: '30%',    // 上边距
+								bottom: '-1%'  // 下边距
+							}
+						};
+					
+						// 使用刚指定的配置项和数据显示图表。
+						myChartduidie.setOption(option);
+					</script>
+
+
+
+
+
+				</div>
+			</div>
+			</div>
+		</li>
+		<li style="width: 56%">
+		
+		<div class="box">
+			<div class="boxnav mapc" style="height: 550px; position: relative">
+				<div class="map" id="map"></div>
+
+				<div class="mapnav">
+				<!-- <ul>
+					<li><div><span>数据1</span><p>40%</p></div></li>
+					<li><div><span>数据2</span><p>12%</p></div></li>
+					<li><div><span>数据3</span><p>80</p></div></li>
+					<li><div><span>数据4</span><p>124</p></div></li>
+					<li><div><span>数据5</span><p>10%</p></div></li>
+					</ul> -->
+				</div>
+				<div class="mapnav2">
+				
+				<div class="box">
+			<div class="tit">九年义务教育率</div>
+			<div class="boxnav" style="height: 130px;" id="sysx">
+				
+				
+				</div>
+					<div class="leidanav leidanav3" style="margin-bottom: 15px;"> 
+				</div>
+					
+					</div>
+				</div>
+			<div class="map" id="map"></div>
+				
+				<script>
+				$(".mapbtn a").hover(function(){
+					var ind=$(this).index()
+					$(".mapnav ul").eq(ind).show().siblings().hide()
+				})
+				</script>
+			</div>
+			</div>
+		
+		</li>
+		<li style="width: 22%">
+		
+		<div class="box">
+			<div class="tit">小学初中教师数</div>
+			<div class="boxnav" id="echart3" style="height: 200px;">
+			
+			</div>
+			</div>
+			<div class="box">
+			<div class="tit">近年来城乡教师比</div>
+			<div class="boxnav" style="height: 250px;">
+				<table id="myTable">
+					<thead>
+						<tr>
+							<th>年份</th>
+							<th>小学城乡教师比</th>
+							<th>初中城乡教师比</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>2013</td>
+							<td>0.6895</td>
+							<td>1.5757</td>
+						</tr>
+						<tr>
+							<td>2014</td>
+							<td>0.6332</td>
+							<td>1.3666</td>
+						</tr>
+						<tr>
+							<td>2015</td>
+							<td>0.5803</td>
+							<td>1.2571</td>
+						</tr>
+						<tr>
+							<td>2016</td>
+							<td>0.5234</td>
+							<td>1.1385</td>
+						</tr>
+						<tr>
+							<td>2017</td>
+							<td>0.4706</td>
+							<td>1.0277</td>
+						</tr>
+					</tbody>
+				</table>
+			
+				<script>
+					var data = [
+					['2013', '0.6895', '1.5757'],
+			
+						['2014', '0.6332', '1.3666'],
+						['2015', '0.5803', '1.2571'],
+						['2016', '0.5234', '1.1385'],
+						['2017', '0.4706', '1.0277'],
+						['2018', '0.4345', '0.9311'],
+						['2019', '0.4055', '0.8482'],
+						['2020', '0.381', '0.7774'],
+						['2021', '0.3433', '0.6821'],
+						['2022', '0.3144', '0.5996']
+					];
+			
+					var table = document.getElementById("myTable");
+					var tbody = table.getElementsByTagName("tbody")[0];
+					var rowIndex = 2; // 起始数据行的索引
+			
+					function updateTable() {
+						// 清空表格
+						tbody.innerHTML = "";
+			
+						// 添加数据行
+						for (var i = 0; i < 5; i++) {
+							var rowData = data[(rowIndex + i) % data.length]; // 循环获取数据
+							var row = document.createElement("tr");
+			
+							for (var j = 0; j < rowData.length; j++) {
+								var cell = document.createElement(i === 0 ? "th" : "td");
+								cell.innerHTML = rowData[j];
+								row.appendChild(cell);
+							}
+			
+							tbody.appendChild(row);
+						}
+			
+						rowIndex = (rowIndex + 1) % data.length; // 更新起始数据行的索引
+					}
+			
+					updateTable(); // 先更新一次表格
+			
+					setInterval(updateTable, 2000); // 每两秒更新一次表格
+				</script>
+				<!-- <div style="height: 200px; float: left; width: 40%; padding: 0 5px;">
+				</div> -->
+			
+			<!-- <div style="height: 200px; float: left; width: 60%">
+				
+
+</script>
+				</div> -->
+			</div>
+			</div>
+		
+		</li>
+		</ul>
+		
+
+			<div style="float: left; width: 50%; height: 170px" id="fb01"></div>
+			<div style="float: left; width: 50%; height: 170px"  id="fb02"></div>
+				
+			</div>
+			<div class="ftechart" id="echart4"></div>
+			<div style="float: left; width: 50%; height: 50%" id="myd1"></div>
+			<div style="float: left; width: 50%; height: 200px" id="fb03"></div>
+			<div style="float: left; width: 50%; height: 200px"  id="fb04"></div>	
+</body>
+</html>

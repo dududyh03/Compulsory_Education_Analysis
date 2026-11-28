@@ -1,0 +1,891 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>全国义务教育人口与资源分析系统</title>
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/echarts.min.js"></script>
+<script type="text/javascript" src="js/china.js"></script>
+<!-- <script type="text/javascript" src="js/index.js"></script> -->
+<script type="text/javascript" src="js/js.js"></script>
+<script type="text/javascript" src="js/Bubble.js"></script>
+<script src="./js/henan.js"></script>
+
+<link rel="stylesheet" href="css/style.css">
+<style>
+	/* 自动更新表格 */
+	table {
+		position: absolute;
+    left: -0px; /* 向右移动 20 像素 */
+	top: 41px; /* 向下移动 20 像素 */
+
+		width: 100%; /* 修改表格宽度 */
+		margin-left: auto; /* 设置表格左右居中 */
+		margin-right: auto;
+		border-collapse: collapse;
+        font-size: 12px; /* 设置表格字体大小为12px */	}
+	
+		th, td {
+    padding: 10px; /* 调整单元格内边距 */
+    text-align: center; /* 文字居中 */
+    font-size: 12px; /* 设置字体大小为12px */
+    background-color: rgba(23, 15, 108, 0.1); /* 设置背景颜色，并增加透明度 */
+    border: 1px solid rgb(60, 79, 126); /* 添加表格边框，黑色边框 */
+}
+
+
+	.chart-containerbing {
+	  width: 600px; /* 改为600px */
+	  height: 480px; /* 改为500px */
+	  display: grid;
+	  grid-template-columns: repeat(3, 1fr); /* 改为3列 */
+	  grid-template-rows: repeat(6, 1fr); /* 改为6行 */
+	  gap: 0px; /* 减小每个小饼图之间的距离 */
+	}
+	.chart-itembing {
+	  width: 100%;
+	  height: 100%;
+	}
+	#chart-containerbing .chart-itembing {
+	  width: calc(100% - 10px); /* 增大每个饼图的大小 */
+	  height: calc(100% - 10px); /* 增大每个饼图的大小 */
+	}   
+	.color-legendbing span {
+  display: inline-block;
+  width: 20px;
+  height: 10px;
+  margin: 5px;
+}
+.color-legendbing {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between; /* 将标签向右移动并增加两个标签之间的距禿 */
+  gap: 90px; /* 增加两个标签之间的距禿 */
+}
+
+
+.color-legendbing .town-teacher {
+	/* margin-right: -40px; 增加town-teacher标签右侧的距离 */
+  background-color: #3cb371;
+}
+
+.color-legendbing .village-teacher {
+	/* margin-right: 90px; 增加town-teacher标签右侧的距离 */
+
+  background-color: #6ab7ff;
+}
+
+	 
+	#chart-item-1 { grid-row: 1; grid-column: 1; }
+	#chart-item-2 { grid-row: 1; grid-column: 2; }
+	#chart-item-3 { grid-row: 1; grid-column: 3; }
+	#chart-item-4 { grid-row: 2; grid-column: 1; }
+	#chart-item-5 { grid-row: 2; grid-column: 2; }
+	#chart-item-6 { grid-row: 2; grid-column: 3; }
+	#chart-item-7 { grid-row: 3; grid-column: 1; }
+	#chart-item-8 { grid-row: 3; grid-column: 2; }
+	#chart-item-9 { grid-row: 3; grid-column: 3; }
+	#chart-item-10 { grid-row: 4; grid-column: 1; }
+	#chart-item-11 { grid-row: 4; grid-column: 2; }
+	#chart-item-12 { grid-row: 4; grid-column: 3; }
+	#chart-item-13 { grid-row: 5; grid-column: 1; }
+	#chart-item-14 { grid-row: 5; grid-column: 2; }
+	#chart-item-15 { grid-row: 5; grid-column: 3; }
+	#chart-item-16 { grid-row: 6; grid-column: 1; }
+	#chart-item-17 { grid-row: 6; grid-column: 2; }
+	#chart-item-18 { grid-row: 6; grid-column: 3; }
+	.color-legendbing {
+	  text-align: center;
+	  font-size: 14px;
+	  font-weight: bold;
+	}
+	.menu2 ul li:nth-child(1),
+.menu2 ul li:nth-child(2){
+    margin-right: 350px; /* 替换为你想要的具体距离值 */
+}
+
+  </style>
+  
+  
+
+</head>
+<body>
+	<div class="head clearfix">
+
+
+	<h1 class="pulll_left">河南义务教育人口与资源分析系统</h1>
+		<div class="menu menu2 pulll_left">
+			<ul>      
+				<li><a href="/home">全国</a></li>
+				<!-- <li><a href="https://gitee.com/iGaoWei/big-data-view">标题样式</a></li> -->
+
+				<li><a href="/bb">河南</a></li>
+				<!-- <li><a href="https://gitee.com/iGaoWei/big-data-view">标题样式</a></li> -->
+
+				<!-- <li><a href="https://gitee.com/iGaoWei/big-data-view">预测</a></li> -->
+				<!-- <li><a href="https://gitee.com/iGaoWei/big-data-view">标题样式</a></li>
+				<li><a href="https://gitee.com/iGaoWei/big-data-view">标题样式</a></li> -->
+				
+			</ul>		</div>
+		
+		<div class="time" id="showTime">2018/6/12 17:00:12</div>
+		<script>
+var t = null;
+    t = setTimeout(time,1000);//開始运行
+    function time()
+    {
+       clearTimeout(t);//清除定时器
+       dt = new Date();
+		var y=dt.getFullYear();
+		var mt=dt.getMonth()+1;
+		var day=dt.getDate();
+       var h=dt.getHours();//获取时
+       var m=dt.getMinutes();//获取分
+       var s=dt.getSeconds();//获取秒
+       document.getElementById("showTime").innerHTML = y+"/"+mt+"/"+day+" "+h+":"+m+":"+s+"";
+       t = setTimeout(time,1000); //设定定时器，循环运行     
+    } 
+
+</script>
+	</div>
+	<div class="mainbox">
+	
+	<ul class="clearfix nav1">
+		<li style="width: 22%">
+			
+			<div class="box">
+				<div class="tit">河南各市城乡教师比</div>
+				<div id="chart-container" style="width: 100%; height: 520px;display: flex; flex-wrap: wrap;">
+					<div class="color-legendbing" id="color-legendbing"></div>
+					<div class="chart-containerbing" id="chart-containerbing">
+					  <div class="chart-item" id="chart-item-1"></div>
+					  <div class="chart-item" id="chart-item-2"></div>
+					  <div class="chart-item" id="chart-item-3"></div>
+					  <div class="chart-item" id="chart-item-4"></div>
+					  <div class="chart-item" id="chart-item-5"></div>
+					  <div class="chart-item" id="chart-item-6"></div>
+					  <div class="chart-item" id="chart-item-7"></div>
+					  <div class="chart-item" id="chart-item-8"></div>
+					  <div class="chart-item" id="chart-item-9"></div>
+					  <div class="chart-item" id="chart-item-10"></div>
+					  <div class="chart-item" id="chart-item-11"></div>
+					  <div class="chart-item" id="chart-item-12"></div>
+					  <div class="chart-item" id="chart-item-13"></div>
+					  <div class="chart-item" id="chart-item-14"></div>
+					  <div class="chart-item" id="chart-item-15"></div>
+					  <div class="chart-item" id="chart-item-16"></div>
+					  <div class="chart-item" id="chart-item-17"></div>
+					  <div class="chart-item" id="chart-item-18"></div>
+					</div>
+				  
+					<script>
+				   const data = [
+					{ city: "郑州市", townTeacher: 81611, villageTeacher: 12680 },
+					{ city: "开封市", townTeacher: 29800, villageTeacher: 14931 },
+					{ city: "洛阳市", townTeacher: 44723, villageTeacher: 10272 },
+					{ city: "平顶山市", townTeacher: 30476, villageTeacher: 16815 },
+					{ city: "安阳市", townTeacher: 32987, villageTeacher: 16921 },
+					{ city: "鹤壁市", townTeacher: 10567, villageTeacher: 2625 },
+					{ city: "新乡市", townTeacher: 34263, villageTeacher: 17598 },
+					{ city: "焦作市", townTeacher: 21771, villageTeacher: 6605 },
+					{ city: "濮阳市", townTeacher: 26988, villageTeacher: 11658 },
+					{ city: "许昌市", townTeacher: 28168, villageTeacher: 12180 },
+					{ city: "漯河市", townTeacher: 14350, villageTeacher: 5430 },
+					{ city: "三门峡市", townTeacher: 13655, villageTeacher: 3476 },
+					{ city: "南阳市", townTeacher: 77795, villageTeacher: 29542 },
+					{ city: "商丘市", townTeacher: 48274, villageTeacher: 31023 },
+					{ city: "信阳市", townTeacher: 43569, villageTeacher: 26525 },
+					{ city: "周口市", townTeacher: 59351, villageTeacher: 39812 },
+					{ city: "驻马店市", townTeacher: 49797, villageTeacher: 32920 },
+					{ city: "济源示范区", townTeacher: 4416, villageTeacher: 580 }
+				  ];
+				  
+				  const sortedData = data.sort(function (a, b) {
+					return b.townTeacher - a.townTeacher;
+				  });
+				  
+				  const colorLegend = '<div style="text-align:center;font-size:14px;font-weight:bold;"></div>' + 
+                    '<div style="display:flex;flex-direction:row;justify-content:center;">' +
+                    '<span class="color-legendbing town-teacher"></span>' +
+                    '<span style="font-size:12px; display: inline-block;">城</span>' +
+                    '<span style="font-size:12px; display: inline-block;">市</span>' +
+                    '<span class="color-legendbing village-teacher"></span>' +
+                    '<span style="font-size:12px; display: inline-block;">乡</span>' +
+                    '<span style="font-size:12px; display: inline-block;">村</span>' +
+                    '</div>';
+
+
+document.getElementById('color-legendbing').innerHTML = colorLegend;
+				  
+				  sortedData.forEach(function (item, index) {
+					const chartItem = document.getElementById(`chart-item-${index + 1}`);
+				  
+					const chart = echarts.init(chartItem);
+					const option = {
+  series: [{
+    type: 'pie',
+    radius: ['60%', '88%'],
+    label: {
+      show: true,
+      formatter: '{b}: {c}',
+      fontSize: 12,
+      color: '#ffffff' // 将字体颜色设置为白色
+    },
+    labelLine: {
+      show: false
+    },
+    sort: function(a, b) {
+      return b.value - a.value;
+    },
+    data: [
+      { name: '城市', value: item.townTeacher, itemStyle: { color: '#3cb371' } },
+      { name: '乡村', value: item.villageTeacher, itemStyle: { color: '#6ab7ff' } }
+    ]
+  }],
+  tooltip: {
+    trigger: 'item',
+    formatter: '{b}: {c}',
+    fontSize: 12
+  },
+  graphic: [
+    {
+      type: 'text',
+      left: 'center',
+      top: 'center',
+      style: {
+        text: item.city,
+        textAlign: 'center',
+        fill: '#ffffff', // 将字体颜色设置为白色
+        fontSize: 14,
+        fontWeight: 'bold'
+      }
+    }
+  ]
+};
+
+
+					chart.setOption(option);
+				  });
+				  
+					</script>
+				</div>
+				</div>
+			
+			<!-- <div class="box">
+			<div class="tit">版块标题</div>
+			<div class="boxnav" style="height: 250px;">
+				<div class="" style="height: 190px" id="echart1">
+				</div>
+			</div>
+			</div> -->
+		</li>
+		<li style="width: 56%">
+		
+		<div class="box">
+			<div class="boxnav mapc" style="height: 550px; position: relative">
+				<!-- <div class="map" id="map"></div> -->
+
+				<div class="mapnav">
+				</div>
+				<div class="mapnav2">
+				
+				<div class="box">
+			<div class="tit">河南各市小学初中数</div>
+			<div class="boxnav" style="height: 210px;">
+				<table id="myTable">
+					<thead>
+						<tr>
+							<th>城市</th>
+							<th>小学学校数</th>
+							<th>初中学校数</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>郑州市</td>
+							<td>2068</td>
+							<td>1037</td>
+						</tr>
+						<tr>
+							<td>开封市</td>
+							<td>910</td>
+							<td>415</td>
+						</tr>
+						<tr>
+							<td>洛阳市</td>
+							<td>1865</td>
+							<td>841</td>
+						</tr>
+						<tr>
+							<td>平顶山市</td>
+							<td>1109</td>
+							<td>485</td>
+						</tr>
+						<tr>
+							<td>安阳市</td>
+							<td>1383</td>
+							<td>639</td>
+						</tr>
+						<tr>
+							<td>鹤壁市</td>
+							<td>278</td>
+							<td>150</td>
+						</tr>
+						<tr>
+							<td>新乡市</td>
+							<td>1342</td>
+							<td>590</td>
+						</tr>
+						<tr>
+							<td>焦作市</td>
+							<td>663</td>
+							<td>377</td>
+						</tr>
+						<tr>
+							<td>濮阳市</td>
+							<td>943</td>
+							<td>370</td>
+						</tr>
+						<tr>
+							<td>许昌市</td>
+							<td>856</td>
+							<td>362</td>
+						</tr>
+						<tr>
+							<td>漯河市</td>
+							<td>548</td>
+							<td>261</td>
+						</tr>
+						<tr>
+							<td>三门峡市</td>
+							<td>316</td>
+							<td>216</td>
+						</tr>
+						<tr>
+							<td>南阳市</td>
+							<td>1336</td>
+							<td>857</td>
+						</tr>
+						<tr>
+							<td>商丘市</td>
+							<td>1862</td>
+							<td>759</td>
+						</tr>
+						<tr>
+							<td>信阳市</td>
+							<td>1478</td>
+							<td>570</td>
+						</tr>
+						<tr>
+							<td>周口市</td>
+							<td>2201</td>
+							<td>1045</td>
+						</tr>
+						<tr>
+							<td>驻马店市</td>
+							<td>1414</td>
+							<td>611</td>
+						</tr>
+						<tr>
+							<td>济源示范区</td>
+							<td>106</td>
+							<td>63</td>
+						</tr>
+					</tbody>
+				</table>
+				
+			
+				<script>
+var datacityct = [
+    ['郑州市', 1897, 404],
+    ['开封市', 808, 231],
+    ['洛阳市', 1793, 325],
+    ['平顶山市', 1148, 238],
+    ['安阳市', 1224, 268],
+    ['鹤壁市', 296, 59],
+    ['新乡市', 1252, 341],
+    ['焦作市', 512, 188],
+    ['濮阳市', 760, 160],
+    ['许昌市', 805, 204],
+    ['漯河市', 431, 110],
+    ['三门峡市', 227, 115],
+    ['南阳市', 1002, 475],
+    ['商丘市', 1369, 426],
+    ['信阳市', 1032, 333],
+    ['周口市', 1813, 494],
+    ['驻马店市', 1264, 322],
+    ['济源示范区', 85, 33]
+];
+
+			
+					var table = document.getElementById("myTable");
+					var tbody = table.getElementsByTagName("tbody")[0];
+					var rowIndex = 0; // 起始数据行的索引
+			
+					function updateTable() {
+						// 清空表格
+						tbody.innerHTML = "";
+			
+						// 添加数据行
+						for (var i = 0; i < 5; i++) {
+							var rowData = datacityct[(rowIndex + i) % datacityct.length]; // 循环获取数据
+							var row = document.createElement("tr");
+			
+							for (var j = 0; j < rowData.length; j++) {
+								var cell = document.createElement(i === 0 ? "th" : "td");
+								cell.innerHTML = rowData[j];
+								row.appendChild(cell);
+							}
+			
+							tbody.appendChild(row);
+						}
+			
+						rowIndex = (rowIndex + 1) % datacityct.length; // 更新起始数据行的索引
+					}
+			
+					updateTable(); // 先更新一次表格
+			
+					setInterval(updateTable, 2000); // 每两秒更新一次表格
+				</script>
+				<!-- <div style="height: 200px; float: left; width: 40%; padding: 0 5px;">
+				</div> -->
+			
+			<div style="height: 200px; float: left; width: 60%">
+				
+
+<!-- </script> -->
+				</div>
+
+				
+				</div>
+					<!-- <div class="leidanav leidanav3" style="margin-bottom: 15px;"> 
+				</div> -->
+					
+					</div>
+				</div>
+			<!-- <div class="map" id="map"></div> -->
+			<div class="maphenan" id="maphenan" style="width: 800px; height: 600px;"></div>
+			    <!-- 编写 JavaScript 代码 -->
+				<script>
+					// 基于准备好的dom，初始化echarts实例
+					var myChart = echarts.init(document.getElementById('maphenan'));
+			
+					// 指定图表的配置项和数据
+    // 地图配置项
+// 指定图表的配置项和数据
+var optionhenan = {
+	tooltip: {
+        trigger: 'item',
+        formatter: function(params) {
+            var name = params.name;
+            var series1 = params.seriesName + ': ' + params.value;
+            var series2 = '';
+            if (params.seriesType === 'map') {
+                var data1 = option.series[0].data.find(function(item) {
+                    return item.name === name;
+                });
+                var data2 = option.series[1].data.find(function(item) {
+                    return item.name === name;
+                });
+                if (data1 && data2) {
+                    series2 = '小学学校数: ' + data2.value + '<br>' + '初中学校数: ' + data1.value;
+                }
+            }
+            return name  + '<br>' + series2;
+        }
+    },
+    visualMap: {
+        min: 0,
+        max: 2500,
+        left: '90%',
+        top: '50%',
+        text: ['高', '低'],
+        calculable: true,
+        inRange: {
+            color: ['#f5f5f5', '#006edd']
+        },
+        textStyle: {
+            color: '#ffffff' // 设置文本颜色为白色
+        }
+    },
+    series: [
+        {
+            name: '初中学校数',
+            type: 'map',
+            mapType: '河南',
+            roam: false,
+            label: {
+                normal: {
+                    show: true
+                },
+                emphasis: {
+                    show: true
+                }
+            },
+            data: [
+                {name: '郑州市', value: 404},
+                {name: '开封市', value: 231},
+                {name: '洛阳市', value: 325},
+                {name: '平顶山市', value: 238},
+                {name: '安阳市', value: 268},
+                {name: '鹤壁市', value: 59},
+                {name: '新乡市', value: 341},
+                {name: '焦作市', value: 188},
+                {name: '濮阳市', value: 160},
+                {name: '许昌市', value: 204},
+                {name: '漯河市', value: 110},
+                {name: '三门峡市', value: 115},
+                {name: '南阳市', value: 475},
+                {name: '商丘市', value: 426},
+                {name: '信阳市', value: 333},
+                {name: '周口市', value: 494},
+                {name: '驻马店市', value: 322},
+                {name: '济源示范区', value: 33}
+            ]
+        },
+        {
+            name: '小学学校数',
+            type: 'map',
+            mapType: '河南',
+            roam: false,
+            label: {
+                normal: {
+                    show: true
+                },
+                emphasis: {
+                    show: true
+                }
+            },
+            data: [
+                {name: '郑州市', value: 1897},
+                {name: '开封市', value: 808},
+                {name: '洛阳市', value: 1793},
+                {name: '平顶山市', value: 1148},
+                {name: '安阳市', value: 1224},
+                {name: '鹤壁市', value: 296},
+                {name: '新乡市', value: 1252},
+                {name: '焦作市', value: 512},
+                {name: '濮阳市', value: 760},
+                {name: '许昌市', value: 805},
+                {name: '漯河市', value: 431},
+                {name: '三门峡市', value: 227},
+                {name: '南阳市', value: 1202},
+                {name: '商丘市', value: 1369},
+                {name: '信阳市', value: 1032},
+                {name: '周口市', value: 1813},
+                {name: '驻马店市', value: 1264},
+                {name: '济源示范区', value: 85}
+            ]
+        }
+    ]
+};
+
+// 使用刚指定的配置项和数据显示图表。
+myChart.setOption(optionhenan);
+
+				</script>
+				<!-- <script>
+				$(".mapbtn a").hover(function(){
+					var ind=$(this).index()
+					$(".mapnav ul").eq(ind).show().siblings().hide()
+				})
+				</script> -->
+			</div>
+			</div>
+		
+		</li>
+		<li style="width: 22%">
+		
+		<div class="box">
+			<div class="tit">河南各市小学初中高级教师数</div>
+			<div class="boxnav" id="gaojijiaoshi" style="height: 200px;">
+				<div id="chart1" style="width: 50%; height: 200px; float: left;"></div>
+				<div id="chart2" style="width: 50%; height: 200px; float: right;"></div>
+			
+				<script type="text/javascript">
+					// 数据
+					var datagaojijiaoshi = {
+						"cities": ["郑州市", "开封市", "洛阳市", "平顶山市", "安阳市", "鹤壁市", "新乡市", "焦作市", "濮阳市", "许昌市", "漯河市", "三门峡市", "南阳市", "商丘市", "信阳市", "周口市", "驻马店市", "济源示范区"],
+						"junior_teachers": [4727, 338, 1024, 238, 277, 120, 713, 159, 380, 303, 148, 74, 597, 321, 495, 372, 311, 86],
+						"primary_teachers": [48740, 17215, 24433, 16788, 23159, 6937, 22499, 11979, 16425, 14268, 7772, 7687, 37925, 27794, 29848, 37363, 40943, 2281]
+					};
+			
+					// 初始化第一个环状图
+					var chart1 = echarts.init(document.getElementById('chart1'));
+					var option1 = {
+						title: {
+							text: '初中高级教师数',
+							textStyle: {
+								color: "white",
+								fontSize: 16 // 修改字体大小为 16
+							}
+						},
+						tooltip: {
+							trigger: 'item',
+							formatter: '{b}: {c}',
+							triggerOn: 'mousemove'
+						},
+						series: [{
+							type: 'pie',
+							label: {
+								show: false,
+								formatter: '{b}: {c}',
+								fontSize: 12
+							},
+							labelLine: {
+            show: false // 隐藏标签线条
+        },
+							data: [
+								{ value: 0, name: '0-200' , itemStyle: { color: 'rgb(106, 183, 255)' }},
+								{ value: 0, name: '200-400', itemStyle: { color: 'rgb(60, 179, 113)' } },
+								{ value: 0, name: '400-600', itemStyle: { color: 'rgb(65,105,225)' } },
+								{ value: 0, name: '600-800', itemStyle: { color: 'rgb(95,158,160)' } },
+								{ value: 0, name: '800-1000', itemStyle: { color: 'rgb(205,205,0)' } },
+								{ value: 0, name: '1000+', itemStyle: { color: 'rgb(238,207,161)' } }
+							]
+						}]
+					};
+					chart1.setOption(option1);
+			
+					// 初始化第二个环状图
+					var chart2 = echarts.init(document.getElementById('chart2'));
+					var option2 = {
+						title: {
+							text: '小学高级教师数',
+							textStyle: {
+								color: "white",
+								fontSize: 16 // 修改字体大小为 16
+
+    }						},
+						tooltip: {
+							trigger: 'item',
+							formatter: '{b}: {c}',
+							triggerOn: 'mousemove'
+						},
+						series: [{
+							type: 'pie',
+							label: {
+								show: false,
+								formatter: '{b}: {c}',
+								fontSize: 12,
+		// 						textStyle: {
+        //     fontSize: 1, // 修改字体大小为 10
+        // }
+
+							},
+							labelLine: {
+            show: false // 隐藏标签线条
+        },
+							data: [
+								{ value: 0, name: '0-10000' , itemStyle: { color: 'rgb(106, 183, 255)' }},
+								{ value: 0, name: '10000-20000', itemStyle: { color: 'rgb(60, 179, 113)' } },
+								{ value: 0, name: '20000-30000', itemStyle: { color: 'rgb(65,105,225)' } },
+								{ value: 0, name: '30000-40000' , itemStyle: { color: 'rgb(95,158,160)' } },
+								{ value: 0, name: '40000-50000' , itemStyle: { color: 'rgb(205,205,0)' }},
+								{ value: 0, name: '50000+' , itemStyle: { color: 'rgb(238,207,161)' }}
+							]
+						}]
+					};
+					chart2.setOption(option2);
+			
+					// 处理数据并更新图表
+					for (var i = 0; i < datagaojijiaoshi.cities.length; i++) {
+						// 更新第一个环状图
+						var junior_teacher_count = datagaojijiaoshi.junior_teachers[i];
+						if (junior_teacher_count >= 1000) {
+							option1.series[0].data[5].value++;
+						} else {
+							var index = Math.floor(junior_teacher_count / 200);
+							option1.series[0].data[index].value++;
+							option1.series[0].data[index].name += ' (' + datagaojijiaoshi.cities[i] + ')';
+						}
+			
+						// 更新第二个环状图
+						var primary_teacher_count = datagaojijiaoshi.primary_teachers[i];
+						if (primary_teacher_count >= 50000) {
+							option2.series[0].data[5].value++;
+						} else {
+							var index = Math.floor(primary_teacher_count / 10000);
+							option2.series[0].data[index].value++;
+							option2.series[0].data[index].name += ' (' + datagaojijiaoshi.cities[i] + ')';
+						}
+					}
+					chart1.setOption(option1);
+					chart2.setOption(option2);
+				</script>
+			</div>
+			
+			
+			</div>
+			<div class="box">
+			<div class="tit">河南各市小学初中教育资源</div>
+			<div id="main" class="boxnav" style="height: 250px;">
+				<script type="text/javascript">
+					// 初始化 ECharts 实例
+					var myChart = echarts.init(document.getElementById('main'));
+			
+					// 指定图表的配置项和数据
+					var option = {
+						title: {
+							// text: '小学和初中气泡图'
+						},
+						tooltip: {
+							formatter: function (params) {
+								return params.seriesName + '<br/>' +
+									'学生数：' + params.data[0] + '<br/>' +
+									'老师数：' + params.data[1] + '<br/>' +
+									'校舍面积：' + params.data[2] + '<br/>' +
+									'城市：' + params.data[3];
+							}
+						},
+						legend: {
+							data: ['小学', '初中'],
+							textStyle: {
+            color: "white"
+        }
+
+						},
+						
+						xAxis: {
+    type: 'value',
+    name: '学生数',
+    axisLabel: {
+        color: 'white',  // 横坐标文字颜色为白色
+        formatter: function (value) {
+            return value / 10000 + '万';
+        }
+    },
+},
+
+yAxis: {
+    type: 'value',
+    name: '老师数',
+    axisLabel: {
+        color: 'white',  // 纵坐标文字颜色为白色
+        formatter: function (value) {
+            return value / 10000 + '万';
+        }
+    },
+},
+
+						textStyle: {
+        color: 'white'  // 图例和tooltip文字颜色为白色
+    },
+	grid: {
+        // containLabel: true,
+        // bottom: '5%'
+		// show:false
+		containLabel: true,  // 让图例和柱状图靠得更近一些
+		left: '0%',   // 左边距
+        right: '16%',  // 右边距
+        top: '19%',    // 上边距
+        bottom: '6%'  // 下边距
+
+
+    },
+
+						series: [{
+							name: '小学',
+							data: [
+								[1059940, 54843, 8024624.0, '郑州市'],
+								[504334, 26814, 3450577.0, '开封市'],
+								[622237, 30394, 4804460.0, '洛阳市'],
+								[527797, 27828, 3800757.0, '平顶山市'],
+								[599783, 29491, 3890501.0, '安阳市'],
+								[149980, 7954, 1213925.0, '鹤壁市'],
+								[637457, 29807, 4505866.0, '新乡市'],
+								[281246, 15806, 2064409.0, '焦作市'],
+								[431166, 22293, 2978327.0, '濮阳市'],
+								[425393, 22406, 3197954.0, '许昌市'],
+								[210477, 10026, 1531355.0, '漯河市'],
+								[156588, 9537, 1474594.0, '三门峡市'],
+								[1127682, 59457, 9427513.0, '南阳市'],
+								[900551, 48120, 6416918.0, '商丘市'],
+								[663673, 40737, 5054196.0, '信阳市'],
+								[973372, 58284, 7945586.0, '周口市'],
+								[787754, 51906, 6745319.0, '驻马店市'],
+								[59283, 2460, 439999.0, '济源示范区']
+							],
+							type: 'scatter',
+							symbolSize: function (data) {
+								return Math.sqrt(data[2]) / 90;
+							},
+							emphasis: {
+								label: {
+									show: true,
+									formatter: function (param) {
+										return param.data[3];
+									},
+									position: 'top'
+								}
+							},
+							itemStyle: {
+								color: 'rgb(60, 179, 113)'
+							}
+						}, {
+							name: '初中',
+							data: [
+								[463226, 39448, 7823987.0, '郑州市'],
+								[226141, 17917, 3081644.0, '开封市'],
+								[287892, 24601, 4364335.0, '洛阳市'],
+								[257637, 19463, 2999502.0, '平顶山市'],
+								[298733, 20417, 3133874.0, '安阳市'],
+								[71438, 5238, 1012530.0, '鹤壁市'],
+								[301423, 22054, 4067964.0, '新乡市'],
+								[124211, 12570, 2122513.0, '焦作市'],
+								[214828, 16353, 2380974.0, '濮阳市'],
+								[203380, 17942, 3106078.0, '许昌市'],
+								[103424, 9754, 1631623.0, '漯河市'],
+								[77304, 7594, 1497019.0, '三门峡市'],
+								[614710, 47880, 7533283.0, '南阳市'],
+								[365835, 31177, 4768187.0, '商丘市'],
+								[334183, 29357, 4442875.0, '信阳市'],
+								[439335, 40879, 6760261.0, '周口市'],
+								[381525, 30811, 4839612.0, '驻马店市'],
+								[26630, 2536, 485006.0, '济源示范区']
+							],
+							type: 'scatter',
+							symbolSize: function (data) {
+								return Math.sqrt(data[2]) / 90;
+							},
+							emphasis: {
+								label: {
+									show: true,
+									formatter: function (param) {
+										return param.data[3];
+									},
+									position: 'top'
+								}
+							},
+							itemStyle: {
+								color: 'rgb(106, 183, 255)'
+							}
+						}]
+					};
+			
+					// 使用刚指定的配置项和数据显示图表。
+					myChart.setOption(option);
+				</script>
+
+				<!-- <div style="height: 200px; float: left; width: 40%; padding: 0 5px;">
+				</div> -->
+			
+			<!-- <div style="height: 200px; float: left; width: 60%">
+				
+
+</script>
+				</div> -->
+			</div>
+			</div>
+		
+		</li>
+		</ul>
+<!-- 第一个ul截止		 -->
+
+		
+		
+	</div>
+</body>
+</html>
