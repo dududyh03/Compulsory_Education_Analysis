@@ -1,43 +1,40 @@
 # 全国义务教育人口与资源分析系统
 
-围绕中国及河南省义务教育阶段人口与教育资源数据构建的数据仓库分层、任务调度、趋势预测、后端接口与可视化大屏项目。原始数据主要来源于历年《中国统计年鉴》《河南统计年鉴》及知网等公开资料整理形成的统计表，旨在观察人口结构演变与教育资源分布特征，并为趋势预测与大屏展示提供数据支撑[cite: 1, 2, 39]。
+围绕中国及河南省义务教育阶段人口与教育资源数据构建的数据仓库分层、任务调度、趋势预测、后端接口与可视化大屏项目。原始数据主要来源于历年《中国统计年鉴》《河南统计年鉴》及知网等公开资料整理形成的统计表，旨在观察人口结构演变与教育资源分布特征，并为趋势预测与大屏展示提供数据支撑。
 
-> 说明：本仓库主要用于展示项目架构、数据处理逻辑、预测图表与前后端代码结构。由于历史运行环境涉及 Linux/Hadoop/Hive/Azkaban 集群及本地 MySQL/Kettle 配置，仓库侧重呈现工程实现脉络与分析思路，不强求在本地重新搭建完整大数据集群[cite: 1, 7, 30, 31]。
+> 说明：本仓库主要用于展示项目架构、数据处理逻辑、预测图表与前后端代码结构。由于历史运行环境涉及 Linux/Hadoop/Hive/Azkaban 集群及本地 MySQL/Kettle 配置，仓库侧重呈现工程实现脉络与分析思路，不强求在本地重新搭建完整大数据集群。
 
 ---
 
 ## 一、 业务背景与分析维度
 
-围绕人口结构变化与区域教育资源配置需求，项目从**全国整体**与**河南省各市**两个视角展开分析[cite: 2, 3, 4]：
+围绕人口结构变化与区域教育资源配置需求，项目从**全国整体**与**河南省各市**两个视角展开分析：
 
 * **全国教育规模与结构变化**：梳理小学、初中等不同学段学校数、在校生数、教职工数及变化趋势
 * **流动与留守群体特征**：关注进城务工人员随迁子女与农村留守儿童在小学、初中阶段的数量变化，观察区域与人口流动下的资源承压情况
 * **教育质量与均衡指标**：涉及九年义务教育巩固率、各省师生比、城乡专任教师数量与比例等指标
 * **河南省市级精细化分析**：聚焦河南省内各地市小学、初中的在校生、教师、城乡分布及校舍/教学/辅助用房面积等维度，辅助观察省内资源分布差异
-* **趋势预测**：基于历史统计数据进行时间序列/趋势预测，输出未来阶段预测图表，辅助理解潜在变化方向[cite: 2, 3, 4, 5, 79]
+* **趋势预测**：基于历史统计数据进行时间序列/趋势预测，输出未来阶段预测图表，辅助理解潜在变化方向
 
 ---
 
 ## 二、 整体技术架构与数据流转
 
-1. **数据准备与存储（HDFS）**：整理统计年鉴数据形成原始数据表，上传至 Linux 虚拟机与 HDFS 路径（如 `/user/keshe`）[cite: 8, 10]。
-2. **数仓建模与分层（Hive）**：围绕全国与河南省两类分析主题构建维度建模思路，并按 `ODS -> DWD -> DWS -> ADS` 四层组织表结构，完成字段筛选、字符串/空格清洗、单位换算与指标聚合[cite: 11, 12, 13, 14, 15, 20]。
-3. **工作流调度（Azkaban）**：将 Hive SQL 任务按 `a`、`b`、`c`、`d` 四组划分，通过工作流配置编排建表、导数与分层加工依赖关系[cite: 22, 24, 80, 81, 82, 83]。
-4. **数据迁移与预测分析（Kettle / Python）**：通过 Kettle 将 ADS 层结果表迁移至本地 MySQL（如 `compulsory` 库）；同时在 Python 环境中对相关指标进行趋势预测并生成结果图表[cite: 5, 30, 79]。
-5. **后端服务与可视化大屏（Spring Boot + MyBatis + ECharts）**：通过 Spring Boot 提供查询接口返回 JSON 数据，结合 HTML/CSS/JS/jQuery/Ajax 与 ECharts 呈现登录页及分析大屏页面[cite: 6, 31, 34, 79]。
+1. **数据准备与存储（HDFS）**：整理统计年鉴数据形成原始数据表，上传至 Linux 虚拟机与 HDFS 路径（如 `/user/keshe`）。
+2. **数仓建模与分层（Hive）**：围绕全国与河南省两类分析主题构建维度建模思路，并按 `ODS -> DWD -> DWS -> ADS` 四层组织表结构，完成字段筛选、字符串/空格清洗、单位换算与指标聚合。
+3. **工作流调度（Azkaban）**：将 Hive SQL 任务按 `a`、`b`、`c`、`d` 四组划分，通过工作流配置编排建表、导数与分层加工依赖关系。
+4. **数据迁移与预测分析（Kettle / Python）**：通过 Kettle 将 ADS 层结果表迁移至本地 MySQL（如 `compulsory` 库）；同时在 Python 环境中对相关指标进行趋势预测并生成结果图表。
+5. **后端服务与可视化大屏（Spring Boot + MyBatis + ECharts）**：通过 Spring Boot 提供查询接口返回 JSON 数据，结合 HTML/CSS/JS/jQuery/Ajax 与 ECharts 呈现登录页及分析大屏页面。
 
 ---
 
 ## 三、 仓库目录结构
 
-```text
-.
-├── azkaban-etl/             # 四组 Hive 数仓分层与指标加工 SQL 脚本（a / b / c / d）
-├── data-forecasting/        # Python 预测脚本、输入数据（data/）与预测结果图（result/）
-├── backend-springboot/      # Spring Boot 后端工程（Controller / Service / Mapper / Domain / Mapper.xml / 静态与模板资源）
-├── frontend-dashboard/      # 前端大屏页面、ECharts 脚本与样例 JSON 数据
-└── README.md
-```[cite: 79, 80, 81, 82, 83]
+* `azkaban-etl/`：四组 Hive 数仓分层与指标加工 SQL 脚本（`a` / `b` / `c` / `d`）
+* `data-forecasting/`：Python 预测脚本、输入数据（`data/`）与预测结果图（`result/`）
+* `backend-springboot/`：Spring Boot 后端工程（Controller / Service / Mapper / Domain / Mapper.xml / 静态与模板资源）
+* `frontend-dashboard/`：前端大屏页面、ECharts 脚本与样例 JSON 数据
+* `README.md`：项目说明文档
 
 ---
 
@@ -46,32 +43,33 @@
 ### 1. 环境与软件参考
 * **大数据与调度侧（历史实验环境）**：Linux 虚拟机、Hadoop (HDFS)、Hive、Azkaban、Kettle、MySQL
 * **预测分析侧**：Python 3.x（数据处理、趋势预测与绘图相关库）
-* **后端与前端侧**：JDK、Maven、Spring Boot、MyBatis、HTML/CSS/JavaScript/jQuery/ECharts、IntelliJ IDEA[cite: 7, 8, 9, 30, 31, 79]
+* **后端与前端侧**：JDK、Maven、Spring Boot、MyBatis、HTML/CSS/JavaScript/jQuery/ECharts、IntelliJ IDEA
 
 ### 2. 数仓与调度脚本（`azkaban-etl/`）
 * `a/`：全国学校数、在校生数、教师数相关的 `ODS -> DWD -> DWS -> ADS` SQL 脚本
 * `b/`：全国留守与外出务工子女小学/初中相关的 `ODS -> DWD -> DWS -> ADS` SQL 脚本
 * `c/`：城乡教育、九年义务教育巩固率、各省师生比相关的 `ODS -> DWD -> DWS -> ADS` SQL 脚本
-* `d/`：河南省各市小学/初中及校舍面积、专任教师、城乡比例相关的 `ODS -> DWD -> DWS -> ADS` SQL 脚本[cite: 80, 81, 82, 83]
-* **运行逻辑参考**：按 `create_ods` -> `ods` -> `create_dwd` -> `dwd` -> `dws` -> `ads` 依赖顺序执行对应 SQL；在 Azkaban 中通过流配置定义节点依赖与执行命令[cite: 22, 24, 80, 81, 82, 83]。
+* `d/`：河南省各市小学/初中及校舍面积、专任教师、城乡比例相关的 `ODS -> DWD -> DWS -> ADS` SQL 脚本
+* **运行逻辑参考**：按 `create_ods` -> `ods` -> `create_dwd` -> `dwd` -> `dws` -> `ads` 依赖顺序执行对应 SQL；在 Azkaban 中通过流配置定义节点依赖与执行命令。
 
 ### 3. 趋势预测脚本（`data-forecasting/`）
-1. 准备输入数据文件（位于 `data/` 目录）[cite: 79]。
-2. 在 Python 环境或 IDE 中运行对应预测脚本（需确保已安装相应依赖库，且脚本中数据与输出路径与当前目录一致）[cite: 9, 79]。
-3. 查看 `result/` 目录下生成的预测趋势图（`.png`）[cite: 79]。
+1. 准备输入数据文件（位于 `data/` 目录）。
+2. 在 Python 环境或 IDE 中运行对应预测脚本（需确保已安装相应依赖库，且脚本中数据与输出路径与当前目录一致）。
+3. 查看 `result/` 目录下生成的预测趋势图（`.png`）。
 
 ### 4. 后端服务（`backend-springboot/`）
-1. 在 MySQL 中准备对应的库与 `ads_*` 数据表，并在 `src/main/resources/application.properties` 中配置数据库连接信息（实际使用前需填入本地数据库地址、端口、库名与账号密码）[cite: 31, 79]。
-2. 使用 Maven 构建项目（如 `mvn clean compile` 或在 IDE 中加载 `pom.xml`），运行启动类 `SpringdemoApplication.java`[cite: 34, 79]。
-3. 启动后可通过对应路由或接口地址（如 `http://localhost:8080/...`）访问接口返回的 JSON 数据或页面[cite: 34, 79]。
+1. 在 MySQL 中准备对应的库与 `ads_*` 数据表，并在 `src/main/resources/application.properties` 中配置数据库连接信息（实际使用前需填入本地数据库地址、端口、库名与账号密码）。
+2. 使用 Maven 构建项目（如 `mvn clean compile` 或在 IDE 中加载 `pom.xml`），运行启动类 `SpringdemoApplication.java`。
+3. 启动后可通过对应路由或接口地址（如 `http://localhost:8080/...`）访问接口返回的 JSON 数据或页面。
 
 ### 5. 前端大屏（`frontend-dashboard/`）
-1. 包含登录页、大屏页面模板（`templates/`）以及 ECharts、地图脚本（`china.js`、`henan.js` 等）、样式与样例 JSON 数据（`static/`）[cite: 79]。
-2. 可结合后端接口或本地静态 JSON 资源在浏览器中查看图表渲染效果[cite: 6, 34, 79]。
+1. 包含登录页、大屏页面模板（`templates/`）以及 ECharts、地图脚本（`china.js`、`henan.js` 等）、样式与样例 JSON 数据（`static/`）。
+2. 可结合后端接口或本地静态 JSON 资源在浏览器中查看图表渲染效果。
 
 ---
 
 ## 五、 调试与经验总结
+
 * **权限与路径问题**：早期在 Hive 执行 DDL 或加载数据时，曾遇到目录写权限不足、表路径与库名不匹配等问题，通过调整 HDFS 目录权限及规范库名/表路径得以解决
 * **调度与脚本规范**：在 Azkaban 编排多节点任务时，节点依赖配置、SQL 结尾分号、表名/路径拼写以及集群内存配置都会直接影响任务执行状态与耗时
-* **接口与数据联调**：MyBatis 映射文件中显式指定库名与字段映射，有助于避免查询路由错误或字段无法正确序列化为 JSON[cite: 34, 35, 36]
+* **接口与数据联调**：MyBatis 映射文件中显式指定库名与字段映射，有助于避免查询路由错误或字段无法正确序列化为 JSON
