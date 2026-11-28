@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springdemo.Mapper.ads_plu_city_rural_ratio_f_yMapper">
+
+    <resultMap id="ads_plu_city_rural_ratio_f_yResultMap" type="com.example.springdemo.domain.ads_plu_city_rural_ratio_f_y">
+        <result property="city" column="city"/>
+        <result property="plu_urban" column="plu_urban"/>
+        <result property="plu_rural" column="plu_rural"/>
+    </resultMap>
+
+    <select id="getads_plu_city_rural_ratio_f_yList" resultMap="ads_plu_city_rural_ratio_f_yResultMap">
+        select * from ecommerce.ads_plu_city_rural_ratio_f_y
+    </select>
+
+
+</mapper>

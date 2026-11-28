@@ -1,0 +1,66 @@
+[
+    {
+        "price_range": "2000-2999",
+        "total_price": "1224650.79"
+    },
+    {
+        "price_range": "13000-13999",
+        "total_price": "13812.25"
+    },
+    {
+        "price_range": "12000-12999",
+        "total_price": "36633.28"
+    },
+    {
+        "price_range": "1000-1999",
+        "total_price": "3413858.86"
+    },
+    {
+        "price_range": "18000-18999",
+        "total_price": "36187.14"
+    },
+    {
+        "price_range": "4000-4999",
+        "total_price": "974228.84"
+    },
+    {
+        "price_range": "3000-3999",
+        "total_price": "1051321.10"
+    },
+    {
+        "price_range": "10000-10999",
+        "total_price": "43337.22"
+    },
+    {
+        "price_range": "0-999",
+        "total_price": "4138049.75"
+    },
+    {
+        "price_range": "15000-15999",
+        "total_price": "30534.64"
+    },
+    {
+        "price_range": "6000-6999",
+        "total_price": "734172.55"
+    },
+    {
+        "price_range": "7000-7999",
+        "total_price": "700142.94"
+    },
+    {
+        "price_range": "11000-11999",
+        "total_price": "22683.83"
+    },
+    {
+        "price_range": "9000-9999",
+        "total_price": "133762.60"
+    },
+    {
+        "price_range": "5000-5999",
+        "total_price": "819032.90"
+    },
+    {
+        "price_range": "8000-8999",
+        "total_price": "66728.41"
+    }
+]

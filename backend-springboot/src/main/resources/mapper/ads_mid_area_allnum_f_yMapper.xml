@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springdemo.Mapper.ads_mid_area_allnum_f_yMapper">
+
+    <resultMap id="ads_mid_area_allnum_f_yResultMap" type="com.example.springdemo.domain.ads_mid_area_allnum_f_y">
+        <result property="school_stu_m" column="school_stu_m"/>
+        <result property="teach_num_m" column="teach_num_m"/>
+        <result property="school_area_m" column="school_area_m"/>
+        <result property="city" column="city"/>
+        <result property="sch_mid" column="sch_mid"/>
+    </resultMap>
+
+    <select id="getads_mid_area_allnum_f_yList" resultMap="ads_mid_area_allnum_f_yResultMap">
+        select * from ecommerce.ads_mid_area_allnum_f_y
+    </select>
+
+
+</mapper>

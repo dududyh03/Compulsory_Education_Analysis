@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springdemo.Mapper.ads_ele_mid_schnum_f_yMapper">
+
+    <resultMap id="ads_ele_mid_schnum_f_yResultMap" type="com.example.springdemo.domain.ads_ele_mid_schnum_f_y">
+        <result property="year" column="year"/>
+        <result property="ele_stu" column="ele_stu"/>
+        <result property="mid_stu" column="mid_stu"/>
+    </resultMap>
+
+    <select id="getads_ele_mid_schnum_f_yList" resultMap="ads_ele_mid_schnum_f_yResultMap">
+        select * from ecommerce.ads_ele_mid_schnum_f_y
+    </select>
+
+
+</mapper>

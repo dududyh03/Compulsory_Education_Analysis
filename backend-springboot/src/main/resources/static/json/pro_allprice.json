@@ -1,0 +1,126 @@
+[
+    {
+        "province": "山东省",
+        "total_price": "10472810.90"
+    },
+    {
+        "province": "安徽省",
+        "total_price": "5367525.00"
+    },
+    {
+        "province": "浙江省",
+        "total_price": "7064854.11"
+    },
+    {
+        "province": "山西省",
+        "total_price": "5828700.76"
+    },
+    {
+        "province": "北京市",
+        "total_price": "20625132.79"
+    },
+    {
+        "province": "河北省",
+        "total_price": "8673852.06"
+    },
+    {
+        "province": "上海市",
+        "total_price": "32946160.65"
+    },
+    {
+        "province": "广东省",
+        "total_price": "48639527.78"
+    },
+    {
+        "province": "四川省",
+        "total_price": "9496720.86"
+    },
+    {
+        "province": "江苏省",
+        "total_price": "7264016.40"
+    },
+    {
+        "province": "河南省",
+        "total_price": "9783923.56"
+    },
+    {
+        "province": "湖南省",
+        "total_price": "6898922.10"
+    },
+    {
+        "province": "福建省",
+        "total_price": "5307084.61"
+    },
+    {
+        "province": "贵州省",
+        "total_price": "4579545.88"
+    },
+    {
+        "province": "湖北省",
+        "total_price": "5299151.89"
+    },
+    {
+        "province": "辽宁省",
+        "total_price": "4436858.35"
+    },
+    {
+        "province": "陕西省",
+        "total_price": "5037297.23"
+    },
+    {
+        "province": "黑龙江省",
+        "total_price": "3259153.72"
+    },
+    {
+        "province": "广西壮族自治区",
+        "total_price": "4371589.71"
+    },
+    {
+        "province": "吉林省",
+        "total_price": "2032705.08"
+    },
+    {
+        "province": "甘肃省",
+        "total_price": "2107906.31"
+    },
+    {
+        "province": "内蒙古自治区",
+        "total_price": "1824057.32"
+    },
+    {
+        "province": "云南省",
+        "total_price": "2360104.96"
+    },
+    {
+        "province": "重庆市",
+        "total_price": "2338006.82"
+    },
+    {
+        "province": "天津市",
+        "total_price": "1154793.40"
+    },
+    {
+        "province": "青海省",
+        "total_price": "811464.11"
+    },
+    {
+        "province": "海南省",
+        "total_price": "1060306.75"
+    },
+    {
+        "province": "江西省",
+        "total_price": "4565423.74"
+    },
+    {
+        "province": "西藏自治区",
+        "total_price": "721443.23"
+    },
+    {
+        "province": "新疆维吾尔自治区",
+        "total_price": "1283220.25"
+    },
+    {
+        "province": "宁夏回族自治区",
+        "total_price": "406091.90"
+    }
+]

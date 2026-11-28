@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springdemo.Mapper.ads_honor_teach_m_f_yMapper">
+
+    <resultMap id="ads_honor_teach_m_f_yResultMap" type="com.example.springdemo.domain.ads_honor_teach_m_f_y">
+        <result property="city" column="city"/>
+        <result property="advance_teach_num_m" column="advance_teach_num_m"/>
+        <result property="advance_teach_num_p" column="advance_teach_num_p"/>
+
+    </resultMap>
+
+    <select id="getads_honor_teach_m_f_yList" resultMap="ads_honor_teach_m_f_yResultMap">
+        select * from ecommerce.ads_honor_teach_m_f_y
+
+    </select>
+
+
+
+</mapper>
